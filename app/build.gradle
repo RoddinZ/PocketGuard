@@ -2,11 +2,18 @@ plugins {
     id 'com.android.application'
 }
 
-def ksPath = System.getenv('POCKETGUARD_KEYSTORE_PATH') ?: (project.findProperty('POCKETGUARD_KEYSTORE_PATH') ?: '')
-def ksPass = System.getenv('POCKETGUARD_KEYSTORE_PASSWORD') ?: (project.findProperty('POCKETGUARD_KEYSTORE_PASSWORD') ?: '')
-def ksAlias = System.getenv('POCKETGUARD_KEY_ALIAS') ?: (project.findProperty('POCKETGUARD_KEY_ALIAS') ?: '')
-def ksKeyPass = System.getenv('POCKETGUARD_KEY_PASSWORD') ?: (project.findProperty('POCKETGUARD_KEY_PASSWORD') ?: '')
-def hasReleaseSigning = !ksPath.isEmpty() && !ksPass.isEmpty() && !ksAlias.isEmpty() && !ksKeyPass.isEmpty() && file(ksPath).exists()
+def signingPropsFile = rootProject.file('signing/keystore.properties')
+def signingProps = new Properties()
+if (signingPropsFile.exists()) {
+    signingPropsFile.withInputStream { signingProps.load(it) }
+}
+
+def rawStoreFile = signingProps.getProperty('storeFile') ?: (System.getenv('POCKETGUARD_KEYSTORE_PATH') ?: (project.findProperty('POCKETGUARD_KEYSTORE_PATH') ?: ''))
+def resolvedStoreFile = rawStoreFile ? (new File(rawStoreFile).isAbsolute() ? file(rawStoreFile) : rootProject.file(rawStoreFile)) : null
+def ksPass = signingProps.getProperty('storePassword') ?: (System.getenv('POCKETGUARD_KEYSTORE_PASSWORD') ?: (project.findProperty('POCKETGUARD_KEYSTORE_PASSWORD') ?: ''))
+def ksAlias = signingProps.getProperty('keyAlias') ?: (System.getenv('POCKETGUARD_KEY_ALIAS') ?: (project.findProperty('POCKETGUARD_KEY_ALIAS') ?: ''))
+def ksKeyPass = signingProps.getProperty('keyPassword') ?: (System.getenv('POCKETGUARD_KEY_PASSWORD') ?: (project.findProperty('POCKETGUARD_KEY_PASSWORD') ?: ''))
+def hasReleaseSigning = resolvedStoreFile != null && resolvedStoreFile.exists() && !ksPass.isEmpty() && !ksAlias.isEmpty() && !ksKeyPass.isEmpty()
 
 android {
     namespace 'com.pocketguard.app'
@@ -28,7 +35,7 @@ android {
     signingConfigs {
         release {
             if (hasReleaseSigning) {
-                storeFile file(ksPath)
+                storeFile resolvedStoreFile
                 storePassword ksPass
                 keyAlias ksAlias
                 keyPassword ksKeyPass

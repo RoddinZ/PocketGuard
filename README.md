@@ -1,115 +1,129 @@
-English | [简体中文](README_zh.md)
+简体中文 | [English](README_en.md)
 
 # PocketGuard
 
-A lightweight, pure-native Android utility (written in Java 17 with **zero third-party dependencies** and **zero network permissions**) for **rootless Keep-Alive (sleep without immediate lock)**, **pure-black OLED pocket anti-touch masking**, and **self-healing accessibility shortcuts**.
+一个轻量、纯粹、**零第三方依赖**、**零网络权限**的纯原生 Java Android 小工具，专注提供**免 Root 息屏不锁屏常活**、**纯黑 OLED 兜里防误触遮罩**以及**自身按键无障碍保活自愈**。
 
 ---
 
-## Core Features
+## 创作背景：为什么做 PocketGuard？
 
-1. **Rootless Keep-Alive (Sleep Without Lock)**
-   - Uses `WRITE_SECURE_SETTINGS` to dynamically manage `screen_off_timeout` and `lock_screen_lock_after_timeout` (e.g., 10-minute screen timeout and 2-hour delayed lock).
-   - **Never modifies** `power_button_instantly_locks`, keeping your physical power button's instant lock intact.
-   - Automatic crash/reboot self-healing prevents the device from ever getting stuck on the 10-second transition timeout.
+在日常使用**豆包二代手机**探索手机端与云端自动化联动的过程中，虽然系统关闭了原生的 SAEP 能力，但开放了 **AppFunctions** 接入通道——也就是说，自己编写的小应用只要接入 AppFunctions 并注册对应的 `Skills.md`，就能直接通过语音唤醒豆包，调度执行各种定制任务。
 
-2. **Pure-Black OLED Anti-Touch Mask (`#000000`)**
-   - Zero-draw `#000000` full-screen overlay (`FLAG_NOT_FOCUSABLE`) that preserves underlying window focus and accessibility visibility.
-   - **Dual anti-accidental unlock gestures**:
-     - **Double-tap anywhere** (guarded by the proximity sensor so pocket touches cannot unlock).
-     - **Invisible bottom horizontal swipe** (left-to-right >= 60% screen width in the 72%–88% Y band).
+但实际使用中有一个非常棘手的痛点：**一旦手机真正锁屏，语音唤醒豆包后的许多执行操作都会因为锁屏权限受限而卡住。**
 
-3. **Zero-Lag Physical Key Triggers & Quick Entry Points**
-   - **Volume Key Shortcut**: Quick double-tap Volume Up or Volume Down triggers sleep-without-lock immediately while passing the first tap through with zero delay and silently restoring stream volumes afterwards. Optional **Vol+ & Vol- combo** mode or disabled mode is also supported.
-   - **1×1 Home-Screen Widget**: One-tap sleep-without-lock directly from the launcher without Activity flashes.
-   - **Quick Settings Tiles**: *Sleep Guard* (10s transition mask) and *Black Mask* (persistent OLED mask).
-   - **External Broadcast Interface (`ControlReceiver`)**: Integrates cleanly with Tasker, MacroDroid, or `adb shell am broadcast`, with optional token verification.
-
-4. **Smart Scenario Coordination**
-   - **Call & VoIP Proximity Shielding**: Automatically dismisses the black mask on incoming cellular or VoIP calls (including WeChat VoIP windows and standard `AudioManager` / `TelephonyManager` call states) when out of pocket, and prevents accidental hang-ups when near the ear/pocket.
-   - **Pocket Navigation Auto-Shield**: Configurable package whitelist (defaults to Google Maps, Amap/AutoNavi, and Baidu Maps) that engages the black mask after 1.5s of sustained proximity occlusion.
-   - **Pocket Wake Auto-Shield** (optional): Engages the mask if the screen wakes inside a pocket for 2s.
-   - **Bluetooth Audio Disconnect Auto-Lock** (optional, via Device Admin): Locks the screen automatically after a configurable delay (default 30s) if Bluetooth audio disconnects while the screen remains off.
-   - **Auto-Enable System Location** (optional): Attempts to enable `location_mode=3` when Keep-Alive turns on.
-
-5. **Self-Only Accessibility Keep-Alive**
-   - Periodically and on screen-on checks whether PocketGuard's own `VolumeKeyAccessibilityService` was killed by the system and safely re-enables it via `WRITE_SECURE_SETTINGS` **without overwriting any other enabled accessibility services**.
+为了解决“既想省电防误触，又不能真锁屏”的矛盾，便有了 **PocketGuard**：
+- **息屏省电但不锁屏**：通过系统安全设置动态拉长锁屏延迟与息屏超时，让手机在拿在手里或放进口袋时都能熄屏省电且保持解锁态，随时语音唤醒豆包去调度你自己的应用——无论是发起导航、远程调用 MCP，还是配合无障碍服务去驱动本机其他软件执行连贯操作，都能顺利放行。
+- **纯粹克制的离线隐私边界**：仅按需申请无障碍权限（用于零延迟音量键快捷键与前台导航/通话场景识别），**不读取通讯录、零网络权限、纯单机离线运行**。
+- **天然适合 AI 辅助二次定制**：项目采用零第三方依赖的纯原生 Java 编写，结构清晰精简，你可以直接用任意 AI 开发工具阅读源码、按需裁剪或扩展，和自己的其他自研 App 组合出更贴合个人习惯的工作流。
 
 ---
 
-## Setup & Rootless ADB Permission
+## 核心功能
 
-Download the latest signed APK from [GitHub Releases](https://github.com/RoddinZ/PocketGuard/releases/latest) (or build from source below).
+1. **免 Root L3 息屏不锁屏常活模式**
+   - 通过 `WRITE_SECURE_SETTINGS` 动态管理 `screen_off_timeout`（常规息屏超时，默认 10 分钟）与 `lock_screen_lock_after_timeout`（息屏后延迟锁屏，默认 2 小时）。
+   - **绝不修改** `power_button_instantly_locks`，保留物理电源键“一按即锁”的原有安全习惯。
+   - 具备异常重启/崩溃自愈校验，防止设备意外卡死在 10 秒过渡超时状态。
 
-Most core features (dynamic timeout control, automatic self-revival) require `WRITE_SECURE_SETTINGS`, which only needs a one-time grant via ADB (no root required):
+2. **纯黑 OLED 防误触遮罩（`#000000`）**
+   - 零绘制全屏纯黑遮罩，配合 `FLAG_NOT_FOCUSABLE` 不抢占底层窗口输入焦点与无障碍树可见性。
+   - **双保险防误触解锁手势**：
+     - **全屏任意位置双击解锁**（联动距离传感器：兜内遮挡状态下双击无效）。
+     - **底部隐形横滑解锁**（屏幕 Y 轴 72%～88% 区域从左向右横滑 >= 60% 屏宽）。
+
+3. **多入口与零延迟实体键触发**
+   - **零延迟音量键快捷键**：快速双击音量加或音量减即可触发息屏不锁，**首击零延迟放行**并在双击触发后自动无声恢复变动的音量流；亦可选「音量上 + 音量下同时按」或关闭快捷键。
+   - **1×1 桌面小组件**：桌面一键点击直接触发息屏不锁，无 Activity 切换闪烁。
+   - **下拉快捷磁贴**：提供「息屏不锁」（10s 过渡罩）与「防误触黑罩」（持久纯黑罩）两枚快捷磁贴。
+   - **通用外部广播接口（`ControlReceiver`）**：支持 Tasker、MacroDroid 或 `adb shell am broadcast` 调用，支持可选 Token 校验。
+
+4. **原生安全与场景联动**
+   - **来电 / VoIP 通话 × 距离传感器联动**：来电响铃（支持蜂窝通话、系统通话音频模式以及微信等 VoIP 窗口兜底）掏出手机时自动撤罩；通话贴耳/兜内时自动防误触保护挂断键。
+   - **兜内导航自动护航**：可配置导航包名白名单（默认包含 Google Maps、高德地图、百度地图），切入导航且距离传感器持续遮挡 1.5s 自动盖上持久黑罩。
+   - **兜内唤醒自动护航（可选）**：亮屏瞬间若距离传感器持续遮挡 2s 自动盖罩防误触。
+   - **蓝牙耳机断开延迟真锁屏（可选，需激活设备管理器）**：蓝牙音频断开后延迟指定时间（默认 30s），若设备仍保持黑屏无操作则执行系统真锁屏。
+   - **开启常活时自动打开系统位置信息（可选）**：可在设置中开关是否自动尝试写入 `location_mode=3`。
+
+5. **自身无障碍保活自愈**
+   - 仅监控本应用自身的 `VolumeKeyAccessibilityService` 存活状态（定期自检 + 亮屏限频轻量检查）。
+   - 掉线时通过 `WRITE_SECURE_SETTINGS` 安全追加写回 `ENABLED_ACCESSIBILITY_SERVICES`，**绝不覆盖用户其他已开启的无障碍服务**。
+
+---
+
+## 安装与免 Root ADB 授权
+
+前往 [GitHub Releases](https://github.com/RoddinZ/PocketGuard/releases/latest) 下载已签名的最新 APK（或参照下文从源码编译）。
+
+核心的超时动态控制与自身无障碍自愈需要一次性的 `WRITE_SECURE_SETTINGS` 授权（无需 Root）：
 
 ```bash
 adb shell pm grant com.pocketguard.app android.permission.WRITE_SECURE_SETTINGS
 ```
 
-You can also tap **Copy ADB Grant** inside the app's self-check section.
+你也可以直接在 App 内的“系统权限与环境自检”区点击 **「复制 ADB 授权命令」**。
 
-### Recommended In-App Permissions
-1. **Display over other apps** (`SYSTEM_ALERT_WINDOW`) — required for the pure-black anti-touch mask.
-2. **Battery optimization exemption** — keeps the foreground service alive in Doze.
-3. **Accessibility Service** (*PocketGuard Key & Shield Service*) — required for physical key shortcuts, foreground navigation/VoIP detection, and shade collapse. *(On Android 13+, sideloaded APKs may require tapping "Allow restricted settings" in App Info -> 3-dot menu first.)*
-4. **Notifications / Phone State / Bluetooth Connect** — runtime permissions for ongoing status, call state coordination, and BT disconnect auto-lock.
-5. **Device Administrator** (optional) — only needed for *Lock Now* and *BT Disconnect Auto-Lock*.
-
----
-
-## OEM / Chinese ROM Anti-Freeze Checklist
-
-Aggressive background killers on custom Android ROMs (MIUI / HyperOS, ColorOS / RealmeUI, OriginOS, HarmonyOS / MagicOS, OneUI, etc.) may freeze background services or strip accessibility bindings. To ensure reliable operation:
-- Lock **PocketGuard** in the Recent Apps overview.
-- Set Battery usage to **Unrestricted / No restrictions**.
-- Enable **Auto-start / Secondary launch / Background activity**.
-- Verify Developer Options -> **Stay awake while charging** (`stay_on_while_plugged_in`) is OFF if you want 10s sleep transition to turn off the screen while plugged in.
+### 应用内推荐权限清单
+1. **悬浮窗权限**（`SYSTEM_ALERT_WINDOW`）：用于显示纯黑 OLED 防误触遮罩。
+2. **电池优化白名单**：防止系统 Doze 模式下休眠。
+3. **无障碍服务**（*PocketGuard 按键与护航辅助*）：用于实体键触发、前台导航/VoIP 窗口识别及快捷收起通知栏。*(Android 13+ 侧载安装若提示“受限设置”，请先前往「应用详情 -> 右上角菜单 -> 允许受限设置」后再开启。)*
+4. **通知 / 通话状态 / 蓝牙连接**：用于常驻状态通知、来电协调与蓝牙断连锁屏。
+5. **设备管理器**（可选）：仅在需要「立刻真锁屏」或「蓝牙断开延迟真锁屏」时启用。
 
 ---
 
-## External Broadcast API (`ControlReceiver`)
+## 国产 ROM 防冻结与后台保活提醒
 
-All actions are sent to `com.pocketguard.app/.ControlReceiver`. If you configured a token in the app settings, pass `--es token "<your_token>"`.
+各类深度定制系统（豆包手机、HyperOS / MIUI、ColorOS / RealmeUI、OriginOS、HarmonyOS / MagicOS 等）对后台保活和无障碍服务限制较严，建议完成以下设置：
+- 在系统**最近任务列表**中下拉或锁定 **PocketGuard** 卡片。
+- 应用电池策略设为**无限制 / 允许后台高耗电**。
+- 开启**允许自启动 / 允许关联启动 / 允许后台弹出界面**。
+- 若插电测试“10s 过渡息屏”时无法自动熄屏，请检查开发者选项中**“充电时不锁定屏幕”**（`stay_on_while_plugged_in`）是否已关闭。
 
-| Action | Description |
+---
+
+## 外部广播控制接口（`ControlReceiver`）
+
+广播接收器为 `com.pocketguard.app/.ControlReceiver`。如在设置页填写了校验 Token，请附带 `--es token "<你的密钥>"`。
+
+| Action | 说明 |
 | :--- | :--- |
-| `com.pocketguard.app.action.ENABLE_KEEP_ALIVE` | Enable Keep-Alive mode |
-| `com.pocketguard.app.action.DISABLE_KEEP_ALIVE` | Disable Keep-Alive and restore baseline settings |
-| `com.pocketguard.app.action.SLEEP_NOW` | Trigger 10s transition mask + sleep-without-lock |
-| `com.pocketguard.app.action.SHOW_MASK` | Show persistent `#000000` black mask |
-| `com.pocketguard.app.action.HIDE_MASK` | Dismiss active black mask |
-| `com.pocketguard.app.action.TEMP_SUSPEND_GUARD` | Suspend shielding temporarily (`--el timeoutMs 15000`, 1s–120s) |
-| `com.pocketguard.app.action.LOCK_NOW` | Execute real `lockNow()` (requires Device Admin) |
-| `com.pocketguard.app.action.SELF_CHECK_NOW` | Run self accessibility health check immediately |
+| `com.pocketguard.app.action.ENABLE_KEEP_ALIVE` | 开启息屏不锁屏常活模式 |
+| `com.pocketguard.app.action.DISABLE_KEEP_ALIVE` | 关闭常活并恢复标准锁屏与基线超时 |
+| `com.pocketguard.app.action.SLEEP_NOW` | 触发 10s 过渡罩息屏不锁 |
+| `com.pocketguard.app.action.SHOW_MASK` | 立即开启持久纯黑遮罩 |
+| `com.pocketguard.app.action.HIDE_MASK` | 撤除当前纯黑遮罩 |
+| `com.pocketguard.app.action.TEMP_SUSPEND_GUARD` | 临时暂停护航（`--el timeoutMs 15000`，范围 1s–120s） |
+| `com.pocketguard.app.action.LOCK_NOW` | 立刻执行真锁屏（需设备管理器权限） |
+| `com.pocketguard.app.action.SELF_CHECK_NOW` | 立即执行一次自身无障碍状态自检 |
 
-Example via ADB:
+ADB 调用示例：
 ```bash
 adb shell am broadcast -a com.pocketguard.app.action.SLEEP_NOW -n com.pocketguard.app/.ControlReceiver
 ```
 
 ---
 
-## Building from Source
+## 从源码编译
 
-Requires JDK 17 and Android SDK (Platform 35).
+需要 JDK 17 与 Android SDK（Platform 35）。
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-On Windows PowerShell:
+Windows PowerShell：
 ```powershell
 .\gradlew.bat assembleDebug
 ```
 
-The debug APK will be generated at `app/build/outputs/apk/debug/app-debug.apk`.
+编译产物位于：`app/build/outputs/apk/debug/app-debug.apk`。
 
-To build a signed release APK, provide `POCKETGUARD_KEYSTORE_PATH`, `POCKETGUARD_KEYSTORE_PASSWORD`, `POCKETGUARD_KEY_ALIAS`, and `POCKETGUARD_KEY_PASSWORD` via environment variables or Gradle properties and run `./gradlew assembleRelease`.
+如需本地编译签名版 Release APK，可在项目中新建已被 `.gitignore` 忽略的 `signing/keystore.properties`（配置 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`），或通过环境变量 `POCKETGUARD_KEYSTORE_PATH`、`POCKETGUARD_KEYSTORE_PASSWORD`、`POCKETGUARD_KEY_ALIAS`、`POCKETGUARD_KEY_PASSWORD` 传入后执行 `./gradlew assembleRelease`。
 
 ---
 
-## Disclaimer & License
+## 免责声明与开源协议
 
-- **Disclaimer**: This project was originally built as a personal utility and is shared as-is for educational and personal use. Behavior around `WRITE_SECURE_SETTINGS`, Accessibility Services, and VoIP/OEM window handling has only been verified on a limited personal device setup; full compatibility across all Android versions, manufacturers, or third-party apps is **not guaranteed**.
-- **License**: Released under the [MIT License](LICENSE).
+- **免责声明**：本项目最初为作者在**豆包二代手机**上自用而开发并整理开源，按“现状（AS-IS）”提供。由于不同品牌 ROM 对系统设置写入、无障碍保活及 VoIP 窗口回调的限制差异较大，作者仅在个人常用设备上验证过核心流程，**不承诺适配所有机型、Android 版本或第三方应用**，使用前请自行评估并承担风险。
+- **开源协议**：基于 [MIT License](LICENSE) 开源。

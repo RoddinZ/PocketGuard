@@ -11,6 +11,8 @@ captures/
 
 # Local configuration & signing keys
 local.properties
+signing/
+keystore.properties
 *.keystore
 *.jks
 *.p12
