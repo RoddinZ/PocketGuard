@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Component Labels -->
+    <string name="app_name">PocketGuard</string>
+    <string name="main_title">PocketGuard · 息屏护航</string>
+    <string name="accessibility_service_label">PocketGuard 按键与护航辅助</string>
+    <string name="accessibility_service_description">1. 拦截快速双击音量加/减（或音量上+下组合键）触发息屏不锁过渡罩；单按调节音量零延迟放行并自动恢复首击音量。\n2. 监测切入导航应用或通话/VoIP 界面，实现兜内自动防误触与来电自动撤罩。</string>
+    <string name="tile_sleep_now">息屏不锁</string>
+    <string name="tile_nav_mask">防误触黑罩</string>
+    <string name="widget_label">PocketGuard 一键息屏 (1×1)</string>
+    <string name="widget_status_idle">息屏</string>
+    <string name="widget_status_active">常活</string>
+    <string name="widget_status_mask">黑罩</string>
+    <string name="device_admin_label">PocketGuard 安全锁屏</string>
+    <string name="device_admin_description">可选设备管理器权限，用于“蓝牙耳机断开延迟自动真锁屏”及外部 LOCK_NOW 广播指令。</string>
+
+    <!-- MainActivity UI -->
+    <string name="switch_keep_alive">启用「息屏不锁屏常活模式」</string>
+    <string name="btn_sleep_now">立刻息屏不锁 (10s罩)</string>
+    <string name="btn_mask_show">持久黑罩</string>
+    <string name="btn_mask_hide">撤除黑罩</string>
+    <string name="btn_pin_widget">添加 1×1 桌面小组件</string>
+    <string name="btn_lock_now">立刻真锁屏</string>
+
+    <string name="section_self_check">系统权限与环境自检</string>
+    <string name="btn_copy_adb">复制 ADB 授权命令</string>
+    <string name="btn_perm_overlay">悬浮窗权限</string>
+    <string name="btn_perm_battery">电池白名单</string>
+    <string name="btn_perm_accessibility">无障碍设置</string>
+    <string name="btn_perm_app_info">后台防冻结</string>
+    <string name="btn_perm_location">定位开关</string>
+    <string name="btn_perm_device_admin">设备管理器</string>
+
+    <string name="section_sleep_key_params">息屏与实体按键配置</string>
+    <string name="label_active_timeout_sec">常规息屏超时 (秒, 默认 600)</string>
+    <string name="label_lock_after_min">息屏后延迟锁屏 (分, 默认 120)</string>
+    <string name="label_baseline_timeout_sec">关闭后还原基线 (秒, 默认 1800)</string>
+    <string name="label_double_press_ms">双击判定窗口 (ms, 默认 350)</string>
+    <string name="label_shortcut_mode">实体按键快捷键模式</string>
+    <string name="shortcut_double_vol">快速双击音量上/下键 (首击零延迟放行)</string>
+    <string name="shortcut_vol_combo">音量上 + 音量下同时按 (零误触)</string>
+    <string name="shortcut_disabled">关闭实体按键快捷键</string>
+
+    <string name="section_shields_safety">场景护航、安全联动与自身保活</string>
+    <string name="cb_pocket_nav_shield">兜内导航自动护航 (白名单应用 + 距离遮挡 1.5s 自动盖罩)</string>
+    <string name="label_nav_whitelist">导航包名白名单 (英文逗号分隔)</string>
+    <string name="cb_pocket_wake_shield">兜内唤醒自动护航 (亮屏遮挡 2s 自动盖罩)</string>
+    <string name="cb_auto_location">开启常活时自动尝试打开系统位置信息 (location_mode=3)</string>
+    <string name="cb_bt_disconnect_lock">蓝牙耳机断开后且仍黑屏无操作时自动真锁屏</string>
+    <string name="label_bt_lock_delay_sec">蓝牙断连锁屏延迟 (秒, 默认 30)</string>
+    <string name="switch_self_guard">自身按键无障碍保活自愈 (定时 + 亮屏自动拉活)</string>
+    <string name="label_self_guard_interval_sec">自身保活自检间隔 (秒, 默认 1200)</string>
+    <string name="btn_self_check_now">立即自检</string>
+    <string name="label_control_token">外部广播 ControlReceiver Token (可选，留空不校验)</string>
+    <string name="hint_control_token">用于外部广播控制的校验密钥，可留空</string>
+    <string name="btn_save_apply">保存并应用配置</string>
+
+    <string name="section_logs">运行日志</string>
+    <string name="btn_clear_logs">清空日志</string>
+
+    <!-- Status Summary & Self-Check Strings -->
+    <string name="status_idle">待开启</string>
+    <string name="status_standard_lock">标准锁屏</string>
+    <string name="status_service_online">在线</string>
+    <string name="status_service_standby">待命</string>
+    <string name="status_on">开</string>
+    <string name="status_off">关</string>
+    <string name="status_disabled">已关闭</string>
+    <string name="status_pending_check">待自检</string>
+    <string name="status_summary_fmt">息屏状态: %1$s | 服务: %2$s\n系统超时: %3$ds | 延锁: %4$dmin | stay_on: %5$s | 定位: %6$s\n自身保活: %7$s</string>
+    <string name="stay_on_warn_fmt">%1$d ⚠️</string>
+    <string name="loc_on_fmt">%1$s(%2$d)</string>
+    <string name="loc_off_warn">关 ⚠️</string>
+
+    <string name="check_access_online">✅ 无障碍服务在线 (音量键 / 导航护航 / 来电退让)</string>
+    <string name="check_access_frozen">⚠️ 无障碍已开启但被系统冻结/断开 (点无障碍重开)</string>
+    <string name="check_access_off">❌ 无障碍服务未开启 (音量键 / 导航护航 / 来电退让)</string>
+    <string name="check_body_fmt">%1$s WRITE_SECURE_SETTINGS (免 Root 改超时)\n%2$s 悬浮窗权限 (纯黑防误触罩)\n%3$s 电池优化白名单 (Doze 保活)\n%4$s\n%5$s 通知权限 | %6$s 通话状态 | %7$s 蓝牙连接\n%8$s 系统定位总开关 | %9$s 设备管理器 (可选断连锁)</string>
+
+    <string name="guard_detail_fmt">本机按键辅助: %1$s</string>
+    <string name="guard_online">在线</string>
+    <string name="guard_offline">离线 ⚠️</string>
+    <string name="guard_compact_ok">按键在线</string>
+    <string name="guard_compact_offline">⚠️按键离线</string>
+    <string name="guard_compact_not_required">未启用常活</string>
+
+    <!-- Toasts -->
+    <string name="toast_self_check_triggered">已触发自身无障碍自检</string>
+    <string name="toast_config_saved">配置已保存并生效</string>
+    <string name="toast_overlay_granted">已拥有悬浮窗权限</string>
+    <string name="toast_battery_granted">已在电池优化白名单中</string>
+    <string name="toast_location_enabled">已开启系统位置信息</string>
+    <string name="toast_admin_active">设备管理器已激活</string>
+    <string name="toast_adb_copied">已复制 ADB 授权命令</string>
+    <string name="toast_widget_pin_requested">请在桌面确认添加 1×1 小组件</string>
+    <string name="toast_widget_pin_unsupported">请长按桌面空白处添加「PocketGuard 一键息屏 (1×1)」小组件</string>
+    <string name="toast_open_failed_fmt">无法打开设置页面: %1$s</string>
+
+    <!-- Notifications & Tiles -->
+    <string name="notif_channel_name">PocketGuard 运行状态</string>
+    <string name="notif_channel_desc">监控息屏不锁屏常活、防误触纯黑遮罩与自身按键无障碍保活状态</string>
+    <string name="notif_title_starting">PocketGuard · 启动中</string>
+    <string name="notif_text_starting">正在初始化息屏守护与自身保活…</string>
+    <string name="notif_title_masked">PocketGuard · 黑罩保护中</string>
+    <string name="notif_title_alert">PocketGuard · 需要关注 ⚠️</string>
+    <string name="notif_title_normal">PocketGuard · 运行正常</string>
+    <string name="notif_action_sleep">立刻息屏</string>
+    <string name="notif_action_self_check">立即自检</string>
+    <string name="notif_action_mask_show">持久黑罩</string>
+    <string name="notif_action_mask_hide">撤除黑罩</string>
+
+    <string name="state_suspended_fmt">护航临时暂停中 (剩余 %1$ds)</string>
+    <string name="state_compact_suspended">暂停护航</string>
+    <string name="state_transition_10s">10s 过渡黑罩中</string>
+    <string name="state_persistent_mask">持久黑罩保护中</string>
+    <string name="state_compact_masked">黑罩中</string>
+    <string name="state_keep_alive_fmt">常活待命 (%1$dm 息屏 / %2$dm 延锁)</string>
+    <string name="state_compact_keep_alive">息屏常活</string>
+
+    <string name="tile_sleep_sub_masked">黑罩中</string>
+    <string name="tile_sleep_sub_active">常活中</string>
+    <string name="tile_sleep_sub_idle">点按息屏</string>
+    <string name="tile_mask_sub_active">已盖罩</string>
+    <string name="tile_mask_sub_idle">持久黑罩</string>
+
+    <!-- Runtime Log Messages -->
+    <string name="log_boot_restore_keep_alive_fmt">系统事件 (%1$s) 自动恢复息屏常活守护</string>
+    <string name="log_boot_restore_guard_fmt">系统事件 (%1$s) 自动恢复自身保活自检</string>
+    <string name="log_ctrl_unauthorized_fmt">拒绝未授权外部指令: %1$s</string>
+    <string name="log_ctrl_enable_keep_alive">外部指令: 开启常活</string>
+    <string name="log_ctrl_disable_keep_alive">外部指令: 关闭常活</string>
+    <string name="log_ctrl_sleep_now">外部指令: 触发息屏不锁</string>
+    <string name="log_ctrl_show_mask">外部指令: 开启持久黑罩</string>
+    <string name="log_ctrl_hide_mask">外部指令: 撤除黑罩</string>
+    <string name="log_ctrl_temp_suspend_fmt">外部指令: 临时暂停护航 %1$dms</string>
+    <string name="log_ctrl_lock_now">外部指令: 立刻真锁屏</string>
+    <string name="log_ctrl_self_check">外部指令: 立即执行自身无障碍自检</string>
+
+    <string name="log_mask_no_overlay">无法盖出黑罩: 缺少 SYSTEM_ALERT_WINDOW 悬浮窗权限</string>
+    <string name="log_mask_add_error_fmt">添加黑罩悬浮窗异常: %1$s</string>
+    <string name="log_unlock_swipe">底部横滑 (&gt;=60%) 解除黑罩</string>
+    <string name="log_unlock_double_tap">双击屏幕解除黑罩</string>
+    <string name="log_unlock_manual">手动解除黑罩</string>
+
+    <string name="log_settings_write_timeout_fail_fmt">写 screen_off_timeout 失败 (缺权限): %1$s</string>
+    <string name="log_settings_write_lock_after_fail_fmt">写 lock_screen_lock_after_timeout 失败 (缺权限): %1$s</string>
+    <string name="log_settings_location_fail_fmt">自动开启系统定位受限: %1$s</string>
+    <string name="log_heal_keep_alive_fmt">自愈校准: 恢复常活超时 %1$ds</string>
+    <string name="log_heal_baseline_fmt">自愈校准: 恢复标准基线超时 %1$ds</string>
+
+    <string name="log_guardian_revive_ok">检测到本机按键无障碍离线，已安全自动拉活</string>
+    <string name="log_guardian_revive_pending">检测到本机按键无障碍离线，尝试拉活暂未恢复</string>
+    <string name="log_guardian_no_perm">拉起本机按键无障碍失败 (缺 WRITE_SECURE_SETTINGS)</string>
+    <string name="log_guardian_error_fmt">拉起本机按键无障碍异常: %1$s</string>
+    <string name="log_self_check_error_fmt">自身自检异常: %1$s</string>
+    <string name="log_self_check_config_fmt">自身保活配置已更新: 自检间隔 %1$ds</string>
+
+    <string name="log_svc_show_persistent">主动开启持久黑罩</string>
+    <string name="log_svc_hide_mask">手动撤除黑罩</string>
+    <string name="log_svc_lock_cmd">外部/快捷指令</string>
+    <string name="log_svc_patrol_manual">手动自检</string>
+    <string name="log_svc_patrol_startup">启动自检</string>
+    <string name="log_svc_patrol_config">配置变更检测</string>
+    <string name="log_svc_patrol_scheduled">定时自检</string>
+    <string name="log_svc_suspend_expired">临时暂停护航到期，已自动恢复护航监听</string>
+    <string name="log_svc_keep_alive_started_fmt">已开启常活: 息屏=%1$ds, 延锁=%2$dmin</string>
+    <string name="log_svc_keep_alive_stopped_fmt">已恢复标准锁屏 (timeout=%1$ds, lockAfter=0)</string>
+    <string name="log_svc_sleep_skipped_call">当前处于来电/通话中，跳过息屏黑罩</string>
+    <string name="log_svc_sleep_mask_already">黑罩已在显示中，忽略重复触发</string>
+    <string name="log_svc_sleep_no_write_perm">警告: 无 WRITE_SECURE_SETTINGS 权限，仅盖黑罩无法缩短系统超时</string>
+    <string name="log_svc_sleep_triggered">触发立刻息屏不锁: 已盖过渡黑罩，超时临时设为 10s</string>
+    <string name="log_svc_ringing_far_suppress_fmt">非兜内来电响铃中，抑制黑罩 (%1$s)</string>
+    <string name="log_svc_persistent_engaged_fmt">盖上持久黑罩 (%1$s)</string>
+    <string name="log_svc_config_applied_fmt">配置已生效: 息屏=%1$ds, 延锁=%2$dmin</string>
+    <string name="log_svc_lock_executed_fmt">执行立刻真锁屏 (%1$s)</string>
+    <string name="log_svc_lock_no_admin_fmt">无法真锁屏 (%1$s): 请先在设置页激活设备管理器</string>
+
+    <string name="log_call_no_prox">来电响铃 (无距离传感器): 自动撤罩</string>
+    <string name="log_call_near_to_far">来电掏出 (NEAR-&gt;FAR) 瞬间自动撤罩</string>
+    <string name="log_call_ringing_far_fmt">来电响铃 (非兜内 FAR, %1$s): 自动撤罩</string>
+    <string name="log_call_ringing_near_fmt">兜内来电防误触 (NEAR, %1$s)</string>
+    <string name="log_call_ringing_timeout">来电响铃传感器超时默认撤罩</string>
+    <string name="log_call_active_near">通话中兜内防误触 (保护挂断键)</string>
+
+    <string name="log_escalate_hw_off">15s 校验已真熄屏</string>
+    <string name="log_escalate_to_persistent">15s 未熄屏 (可能摩擦/常亮锁/充电常亮)，已恢复常活超时并转入持久黑罩</string>
+    <string name="log_hw_off_restored_fmt">真熄屏 (%1$s): 已撤罩并恢复息屏超时 %2$ds</string>
+    <string name="log_hw_off_mask_only_fmt">真熄屏 (%1$s): 已自动撤除黑罩</string>
+    <string name="log_hw_on_fallback_restore">亮屏兜底校验: 恢复息屏超时</string>
+    <string name="log_prox_nav_fmt">兜内导航距离自动护航 (%1$s)</string>
+    <string name="log_bt_disconnect_scheduled_fmt">蓝牙音频断开: 若 %1$ds 后仍黑屏无操作将自动真锁屏</string>
+    <string name="log_bt_lock_cancel_interactive">蓝牙断连延锁取消: 设备当前为亮屏交互态</string>
+    <string name="log_bt_lock_cancel_reconnected">蓝牙断连延锁取消: 蓝牙音频已重新连接</string>
+    <string name="log_bt_lock_reason_fmt">蓝牙断开 %1$ds 兜底锁屏</string>
+    <string name="log_loc_auto_ok">检测到系统定位关闭，已按偏好自动开启 (location_mode=3)</string>
+    <string name="log_loc_auto_fail">检测到系统定位关闭，自动开启受限，请手动打开定位</string>
+    <string name="log_loc_warn_off">提示: 系统位置信息总开关当前为关闭状态，导航前请先开启</string>
+    <string name="log_stay_on_warn_fmt">提醒: 开发者选项“充电时不锁定屏幕”当前为 %1$d，插电时将阻止自然息屏</string>
+
+    <string name="log_a11y_connected">无障碍服务已连接 (按键监听 + 窗口护航)</string>
+    <string name="key_vol_up">音量加</string>
+    <string name="key_vol_down">音量减</string>
+    <string name="log_key_double_tap_fmt">快速双击%1$s (%2$dms) 触发息屏不锁</string>
+    <string name="log_key_combo">音量上+下组合键触发息屏不锁</string>
+    <string name="log_key_vol_restored">已无声回调恢复首击变动的音量</string>
+
+    <string name="log_widget_sleep">1×1 桌面小组件触发息屏不锁</string>
+    <string name="log_tile_sleep">下拉磁贴触发息屏不锁</string>
+    <string name="log_tile_mask_show">防误触黑罩磁贴触发: 开启</string>
+    <string name="log_tile_mask_hide">防误触黑罩磁贴触发: 撤除</string>
+</resources>

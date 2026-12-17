@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Component Labels -->
+    <string name="app_name">PocketGuard</string>
+    <string name="main_title">PocketGuard</string>
+    <string name="accessibility_service_label">PocketGuard Key &amp; Shield Service</string>
+    <string name="accessibility_service_description">1. Intercepts quick double-tap Volume Up/Down (or Vol+ &amp; Vol- combo) to trigger sleep-without-lock transition mask, while passing single volume presses through with zero delay.\n2. Detects foreground navigation apps and cellular/VoIP calls to coordinate pocket anti-touch shielding and auto-dismissal.</string>
+    <string name="tile_sleep_now">Sleep Guard</string>
+    <string name="tile_nav_mask">Black Mask</string>
+    <string name="widget_label">PocketGuard Sleep (1×1)</string>
+    <string name="widget_status_idle">Sleep</string>
+    <string name="widget_status_active">Active</string>
+    <string name="widget_status_mask">Masked</string>
+    <string name="device_admin_label">PocketGuard Auto-Lock</string>
+    <string name="device_admin_description">Optional Device Administrator permission used for Bluetooth-disconnect delayed lock and LOCK_NOW broadcast commands.</string>
+
+    <!-- MainActivity UI -->
+    <string name="switch_keep_alive">Enable Keep-Alive (Sleep Without Lock)</string>
+    <string name="btn_sleep_now">Sleep Now (10s Mask)</string>
+    <string name="btn_mask_show">Persistent Mask</string>
+    <string name="btn_mask_hide">Dismiss Mask</string>
+    <string name="btn_pin_widget">Add 1×1 Widget</string>
+    <string name="btn_lock_now">Lock Now</string>
+
+    <string name="section_self_check">Permissions &amp; Environment Self-Check</string>
+    <string name="btn_copy_adb">Copy ADB Grant</string>
+    <string name="btn_perm_overlay">Overlay</string>
+    <string name="btn_perm_battery">Battery</string>
+    <string name="btn_perm_accessibility">Accessibility</string>
+    <string name="btn_perm_app_info">Anti-Freeze</string>
+    <string name="btn_perm_location">Location</string>
+    <string name="btn_perm_device_admin">Device Admin</string>
+
+    <string name="section_sleep_key_params">Sleep &amp; Physical Key Settings</string>
+    <string name="label_active_timeout_sec">Active Screen Timeout (s, default 600)</string>
+    <string name="label_lock_after_min">Lock Delay After Off (min, default 120)</string>
+    <string name="label_baseline_timeout_sec">Restore Baseline Timeout (s, default 1800)</string>
+    <string name="label_double_press_ms">Double-Tap Window (ms, default 350)</string>
+    <string name="label_shortcut_mode">Physical Key Shortcut Mode</string>
+    <string name="shortcut_double_vol">Quick double-tap Vol+ or Vol- (zero-lag 1st press)</string>
+    <string name="shortcut_vol_combo">Press Vol+ &amp; Vol- together (zero accidental tap)</string>
+    <string name="shortcut_disabled">Disable physical key shortcut</string>
+
+    <string name="section_shields_safety">Scenario Shields, Safety &amp; Self-Guard</string>
+    <string name="cb_pocket_nav_shield">Pocket Navigation Auto-Shield (mask after 1.5s near proximity)</string>
+    <string name="label_nav_whitelist">Navigation Package Whitelist (comma-separated)</string>
+    <string name="cb_pocket_wake_shield">Pocket Wake Auto-Shield (mask after 2s near on screen-on)</string>
+    <string name="cb_auto_location">Auto-enable System Location when Keep-Alive starts (location_mode=3)</string>
+    <string name="cb_bt_disconnect_lock">Auto-lock after Bluetooth audio disconnects (while screen stays off)</string>
+    <string name="label_bt_lock_delay_sec">BT Disconnect Lock Delay (s, default 30)</string>
+    <string name="switch_self_guard">Self Accessibility Keep-Alive (periodic + screen-on auto-revive)</string>
+    <string name="label_self_guard_interval_sec">Self-Check Interval (s, default 1200)</string>
+    <string name="btn_self_check_now">Self-Check Now</string>
+    <string name="label_control_token">External ControlReceiver Token (optional, blank = open)</string>
+    <string name="hint_control_token">Optional shared secret for broadcast intents</string>
+    <string name="btn_save_apply">Save &amp; Apply Settings</string>
+
+    <string name="section_logs">Runtime Logs</string>
+    <string name="btn_clear_logs">Clear</string>
+
+    <!-- Status Summary & Self-Check Strings -->
+    <string name="status_idle">Standby</string>
+    <string name="status_standard_lock">Standard Lock</string>
+    <string name="status_service_online">Online</string>
+    <string name="status_service_standby">Standby</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="status_disabled">Disabled</string>
+    <string name="status_pending_check">Pending check</string>
+    <string name="status_summary_fmt">Mode: %1$s | Service: %2$s\nTimeout: %3$ds | Lock-After: %4$dmin | stay_on: %5$s | Location: %6$s\nSelf-Guard: %7$s</string>
+    <string name="stay_on_warn_fmt">%1$d ⚠️</string>
+    <string name="loc_on_fmt">%1$s(%2$d)</string>
+    <string name="loc_off_warn">OFF ⚠️</string>
+
+    <string name="check_access_online">✅ Accessibility service online (keys / nav / VoIP)</string>
+    <string name="check_access_frozen">⚠️ Accessibility enabled in settings but disconnected/frozen (tap Accessibility)</string>
+    <string name="check_access_off">❌ Accessibility service disabled (keys / nav / VoIP)</string>
+    <string name="check_body_fmt">%1$s WRITE_SECURE_SETTINGS (rootless timeout control)\n%2$s Overlay permission (OLED black mask)\n%3$s Battery optimization exemption (Doze keep-alive)\n%4$s\n%5$s Notifications | %6$s Phone state | %7$s Bluetooth\n%8$s System Location | %9$s Device Admin (optional auto-lock)</string>
+
+    <string name="guard_detail_fmt">Self-Key Service: %1$s</string>
+    <string name="guard_online">Online</string>
+    <string name="guard_offline">Offline ⚠️</string>
+    <string name="guard_compact_ok">Self-Key OK</string>
+    <string name="guard_compact_offline">⚠️Self-Key Offline</string>
+    <string name="guard_compact_not_required">Self-Guard Idle</string>
+
+    <!-- Toasts -->
+    <string name="toast_self_check_triggered">Self-check triggered</string>
+    <string name="toast_config_saved">Settings saved and applied</string>
+    <string name="toast_overlay_granted">Overlay permission already granted</string>
+    <string name="toast_battery_granted">Already excluded from battery optimization</string>
+    <string name="toast_location_enabled">System Location enabled</string>
+    <string name="toast_admin_active">Device Admin is already active</string>
+    <string name="toast_adb_copied">ADB grant command copied</string>
+    <string name="toast_widget_pin_requested">Confirm adding the 1×1 widget on your home screen</string>
+    <string name="toast_widget_pin_unsupported">Long-press your home screen to add the PocketGuard (1×1) widget</string>
+    <string name="toast_open_failed_fmt">Unable to open settings: %1$s</string>
+
+    <!-- Notifications & Tiles -->
+    <string name="notif_channel_name">PocketGuard Status</string>
+    <string name="notif_channel_desc">Monitors keep-alive sleep-without-lock, pocket OLED mask, and self accessibility health</string>
+    <string name="notif_title_starting">PocketGuard · Starting</string>
+    <string name="notif_text_starting">Initializing keep-alive &amp; self-guard…</string>
+    <string name="notif_title_masked">PocketGuard · Mask Active</string>
+    <string name="notif_title_alert">PocketGuard · Attention Needed ⚠️</string>
+    <string name="notif_title_normal">PocketGuard · Active</string>
+    <string name="notif_action_sleep">Sleep Now</string>
+    <string name="notif_action_self_check">Self-Check</string>
+    <string name="notif_action_mask_show">Black Mask</string>
+    <string name="notif_action_mask_hide">Dismiss Mask</string>
+
+    <string name="state_suspended_fmt">Guard suspended (%1$ds left)</string>
+    <string name="state_compact_suspended">Suspended</string>
+    <string name="state_transition_10s">10s transition mask active</string>
+    <string name="state_persistent_mask">Persistent black mask active</string>
+    <string name="state_compact_masked">Masked</string>
+    <string name="state_keep_alive_fmt">Keep-Alive (%1$dm screen / %2$dm lock)</string>
+    <string name="state_compact_keep_alive">Keep-Alive</string>
+
+    <string name="tile_sleep_sub_masked">Masked</string>
+    <string name="tile_sleep_sub_active">Keep-Alive</string>
+    <string name="tile_sleep_sub_idle">Tap to Sleep</string>
+    <string name="tile_mask_sub_active">Mask Active</string>
+    <string name="tile_mask_sub_idle">Black Mask</string>
+
+    <!-- Runtime Log Messages -->
+    <string name="log_boot_restore_keep_alive_fmt">System event (%1$s): restored Keep-Alive service</string>
+    <string name="log_boot_restore_guard_fmt">System event (%1$s): restored Self-Guard patrol</string>
+    <string name="log_ctrl_unauthorized_fmt">Rejected unauthorized external command: %1$s</string>
+    <string name="log_ctrl_enable_keep_alive">External command: Enable Keep-Alive</string>
+    <string name="log_ctrl_disable_keep_alive">External command: Disable Keep-Alive</string>
+    <string name="log_ctrl_sleep_now">External command: Trigger Sleep-Without-Lock</string>
+    <string name="log_ctrl_show_mask">External command: Show Persistent Mask</string>
+    <string name="log_ctrl_hide_mask">External command: Dismiss Mask</string>
+    <string name="log_ctrl_temp_suspend_fmt">External command: Suspend guard for %1$dms</string>
+    <string name="log_ctrl_lock_now">External command: Lock Now</string>
+    <string name="log_ctrl_self_check">External command: Run Self-Check Now</string>
+
+    <string name="log_mask_no_overlay">Cannot show mask: missing SYSTEM_ALERT_WINDOW permission</string>
+    <string name="log_mask_add_error_fmt">Failed to add overlay mask: %1$s</string>
+    <string name="log_unlock_swipe">Bottom horizontal swipe (>=60%) dismissed mask</string>
+    <string name="log_unlock_double_tap">Double-tap dismissed mask</string>
+    <string name="log_unlock_manual">Mask dismissed manually</string>
+
+    <string name="log_settings_write_timeout_fail_fmt">Failed to write screen_off_timeout: %1$s</string>
+    <string name="log_settings_write_lock_after_fail_fmt">Failed to write lock_screen_lock_after_timeout: %1$s</string>
+    <string name="log_settings_location_fail_fmt">Auto-enable location restricted: %1$s</string>
+    <string name="log_heal_keep_alive_fmt">Self-heal: restored active timeout %1$ds</string>
+    <string name="log_heal_baseline_fmt">Self-heal: restored baseline timeout %1$ds</string>
+
+    <string name="log_guardian_revive_ok">Self accessibility service was offline and revived automatically</string>
+    <string name="log_guardian_revive_pending">Self accessibility service was offline; revive attempted</string>
+    <string name="log_guardian_no_perm">Cannot revive self accessibility service (missing WRITE_SECURE_SETTINGS)</string>
+    <string name="log_guardian_error_fmt">Self accessibility revive error: %1$s</string>
+    <string name="log_self_check_error_fmt">Self-check error: %1$s</string>
+    <string name="log_self_check_config_fmt">Self-guard interval updated: %1$ds</string>
+
+    <string name="log_svc_show_persistent">Show persistent mask manually</string>
+    <string name="log_svc_hide_mask">Dismiss mask manually</string>
+    <string name="log_svc_lock_cmd">Quick / external command</string>
+    <string name="log_svc_patrol_manual">Manual self-check</string>
+    <string name="log_svc_patrol_startup">Startup self-check</string>
+    <string name="log_svc_patrol_config">Config update check</string>
+    <string name="log_svc_patrol_scheduled">Scheduled self-check</string>
+    <string name="log_svc_suspend_expired">Temporary guard suspension expired; shielding resumed</string>
+    <string name="log_svc_keep_alive_started_fmt">Keep-Alive enabled: screen=%1$ds, lockAfter=%2$dmin</string>
+    <string name="log_svc_keep_alive_stopped_fmt">Restored standard lock (timeout=%1$ds, lockAfter=0)</string>
+    <string name="log_svc_sleep_skipped_call">In call/ringing; skipped sleep mask</string>
+    <string name="log_svc_sleep_mask_already">Mask already showing; ignored duplicate trigger</string>
+    <string name="log_svc_sleep_no_write_perm">Warning: missing WRITE_SECURE_SETTINGS; mask shown without shortening timeout</string>
+    <string name="log_svc_sleep_triggered">Triggered sleep-without-lock: 10s transition mask active</string>
+    <string name="log_svc_ringing_far_suppress_fmt">Non-pocket ringing; suppressed mask (%1$s)</string>
+    <string name="log_svc_persistent_engaged_fmt">Persistent black mask engaged (%1$s)</string>
+    <string name="log_svc_config_applied_fmt">Config applied: screen=%1$ds, lockAfter=%2$dmin</string>
+    <string name="log_svc_lock_executed_fmt">Executed real screen lock (%1$s)</string>
+    <string name="log_svc_lock_no_admin_fmt">Cannot lock screen (%1$s): activate Device Admin first</string>
+
+    <string name="log_call_no_prox">Incoming ringtone (no proximity sensor): mask dismissed</string>
+    <string name="log_call_near_to_far">Incoming call taken out (NEAR->FAR): mask dismissed</string>
+    <string name="log_call_ringing_far_fmt">Incoming call (FAR, %1$s): mask dismissed</string>
+    <string name="log_call_ringing_near_fmt">Pocket ringing anti-touch (NEAR, %1$s)</string>
+    <string name="log_call_ringing_timeout">Proximity read timeout during ringing: mask dismissed</string>
+    <string name="log_call_active_near">In-call pocket anti-touch (protecting hangup button)</string>
+
+    <string name="log_escalate_hw_off">15s check: screen already off</string>
+    <string name="log_escalate_to_persistent">Screen stayed interactive after 15s (charging/wakelock); switched to persistent mask &amp; restored active timeout</string>
+    <string name="log_hw_off_restored_fmt">Hardware screen off (%1$s): mask dismissed &amp; timeout restored to %2$ds</string>
+    <string name="log_hw_off_mask_only_fmt">Hardware screen off (%1$s): mask dismissed</string>
+    <string name="log_hw_on_fallback_restore">Screen-on fallback check: restored active timeout</string>
+    <string name="log_prox_nav_fmt">Pocket navigation shield (%1$s)</string>
+    <string name="log_bt_disconnect_scheduled_fmt">Bluetooth audio disconnected: will lock in %1$ds if still off &amp; idle</string>
+    <string name="log_bt_lock_cancel_interactive">BT disconnect lock cancelled: screen is interactive</string>
+    <string name="log_bt_lock_cancel_reconnected">BT disconnect lock cancelled: Bluetooth audio reconnected</string>
+    <string name="log_bt_lock_reason_fmt">Bluetooth disconnected %1$ds safety lock</string>
+    <string name="log_loc_auto_ok">System Location was off; auto-enabled (location_mode=3)</string>
+    <string name="log_loc_auto_fail">System Location is off; auto-enable restricted, please enable manually</string>
+    <string name="log_loc_warn_off">Tip: System Location is off; enable it before using navigation</string>
+    <string name="log_stay_on_warn_fmt">Notice: Developer option stay_on_while_plugged_in=%1$d blocks auto screen-off while charging</string>
+
+    <string name="log_a11y_connected">Accessibility service connected (physical keys &amp; window shield)</string>
+    <string name="key_vol_up">Vol+</string>
+    <string name="key_vol_down">Vol-</string>
+    <string name="log_key_double_tap_fmt">Quick double-tap %1$s (%2$dms) triggered sleep-without-lock</string>
+    <string name="log_key_combo">Vol+ &amp; Vol- combo triggered sleep-without-lock</string>
+    <string name="log_key_vol_restored">Silently restored 1st-press volume change</string>
+
+    <string name="log_widget_sleep">1×1 widget triggered sleep-without-lock</string>
+    <string name="log_tile_sleep">Quick Settings tile triggered sleep-without-lock</string>
+    <string name="log_tile_mask_show">Black Mask tile: Show</string>
+    <string name="log_tile_mask_hide">Black Mask tile: Dismiss</string>
+</resources>
